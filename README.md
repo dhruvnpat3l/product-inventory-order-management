@@ -46,8 +46,6 @@ Admins manage products, categories, stock levels, users, and orders; Customers b
 
 ## Database Schema
 
-Full PostgreSQL DDL is available in [`schema.sql`](./schema.sql).
-
 ```mermaid
 erDiagram
     USER ||--o{ ORDER : places
@@ -91,39 +89,6 @@ erDiagram
         decimal unit_price
     }
 ```
-
----
-
-## Project Structure
-
-```text
-.
-├── backend/
-│   ├── accounts/          # Custom User (email login + roles), JWT auth, custom permissions
-│   ├── inventory/         # Category & Product models, filters, CRUD, stock updates, CSV export
-│   ├── orders/            # Order & OrderItem models, atomic checkout/cancel, dashboards
-│   ├── config/            # Django settings & URL routing
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   └── .env.example
-├── frontend/
-│   ├── src/
-│   │   ├── api/           # Axios guest & auth client factories
-│   │   ├── components/    # Reusable config-driven Form, Layouts, CartDrawer, Pagination, Modals
-│   │   ├── context/       # AuthContext, CartContext
-│   │   ├── hooks/         # Individual TanStack Query hooks per CRUD operation
-│   │   ├── pages/         # auth/, admin/<module>/, customer/<module>/
-│   │   ├── router/        # Centralized ROUTES & router.tsx
-│   │   └── types/         # TypeScript interfaces matching DRF serializers
-│   ├── Dockerfile
-│   ├── nginx.conf
-│   └── .env.example
-├── docker-compose.yml
-├── schema.sql             # PostgreSQL database schema
-├── openapi-schema.yaml    # OpenAPI 3 specification (importable into Postman)
-└── .env.example
-```
-
 ---
 
 ## Local Setup Instructions
@@ -203,31 +168,8 @@ python manage.py test accounts inventory orders -v 2
 ## API Documentation
 
 - **Interactive Swagger UI:** `http://127.0.0.1:8000/api/docs/`
-- **Raw OpenAPI Schema:** `http://127.0.0.1:8000/api/schema/` (also exported to [`openapi-schema.yaml`](./openapi-schema.yaml), which can be imported directly into **Postman** via *Import → File*).
-
-| Module | Method & Endpoint | Access | Description |
-| :--- | :--- | :--- | :--- |
-| **Auth** | `POST /api/auth/register/` | Public | Register new customer account |
-| | `POST /api/auth/login/` | Public | Obtain JWT access & refresh tokens (`email`, `password`) |
-| | `POST /api/auth/refresh/` | Public | Refresh expired access token |
-| | `GET /api/auth/me/` | Auth | Get current authenticated user |
-| | `GET /api/auth/users/` | Admin | List all users |
-| | `PATCH /api/auth/users/{id}/role/` | Admin | Update user role (`ADMIN` / `CUSTOMER`) |
-| **Categories** | `GET /api/categories/` | Auth | List / search paginated categories with `product_count` |
-| | `POST/PATCH/DELETE /api/categories/{id}/` | Admin | Create, edit, delete categories |
-| **Products** | `GET /api/products/` | Auth | List paginated products (`?search=&category=&in_stock=&low_stock=&ordering=`) |
-| | `POST/PATCH/DELETE /api/products/{id}/` | Admin | Product CRUD with optional multipart image upload |
-| | `PATCH /api/products/{id}/stock/` | Admin | Quick stock & low-stock threshold update |
-| | `GET /api/products/export-csv/` | Admin | Export filtered products to CSV |
-| **Orders** | `POST /api/orders/` | Auth | Place order (atomic stock deduction & server-side total) |
-| | `GET /api/orders/` | Auth | Order history (Customer: own orders, Admin: all orders) |
-| | `PATCH /api/orders/{id}/status/` | Admin | Advance order status |
-| | `POST /api/orders/{id}/cancel/` | Owner / Admin | Cancel `PENDING`/`CONFIRMED` order & restore stock |
-| **Dashboards** | `GET /api/admin/dashboard/` | Admin | Total products, low/out-of-stock alerts, total orders, revenue |
-| | `GET /api/customer/dashboard/` | Auth | Total orders & 5 most recent orders |
-
----
-
+- **Raw OpenAPI Schema:** `http://127.0.0.1:8000/api/schema/`
+  
 ## Screenshots
 
 ### Admin Console
