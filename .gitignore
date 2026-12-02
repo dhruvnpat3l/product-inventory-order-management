@@ -1,0 +1,36 @@
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+backend/media/
+backend/staticfiles/
+
+# Frontend / Node (for future frontend folder)
+node_modules/
+dist/
+build/
+.next/
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
